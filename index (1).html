@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>금주 데이트 신청 및 일정 공유의 건</title>
+<meta name="description" content="기안자 김건희 · 수신 박미연 팀장님 · 결재 부탁드립니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="금주 데이트 신청 및 일정 공유의 건">
+<meta property="og:description" content="기안자 김건희 · 수신 박미연 팀장님 · 결재 부탁드립니다.">
+<meta property="og:url" content="https://gunhee4613-spec.github.io/weekly-report/">
+<meta property="og:image" content="https://gunhee4613-spec.github.io/weekly-report/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* plan: occasion dressed as work: a playful 품의서, tender underneath
+   IDEA a Korean company 기안문 with 결재란, 붉은 인감 stamps the approver presses
+   PICTURE the document itself on a desk; the approval box gets a real red seal on 승인
+   COLOUR desk grey-green ground, white paper, ink #1b1d1f, seal red #d42a1f, one rule blue #2c4a7a
+   TYPE Nanum Myeongjo for the document title and seals + Noto Sans KR
+   LAYOUT one centred A4-like sheet up to 760px; on phone the sheet fills the width, approval box stays top right */
+:root{color-scheme:light dark;--desk:light-dark(#dfe3df,#1a1d1c);--paper:light-dark(#ffffff,#26292a);--ink:light-dark(#1b1d1f,#ecebe7);--soft:light-dark(#5d6266,#a9adb0);--rule:light-dark(#2c4a7a,#8fb0e3);--line:light-dark(#c9ced3,#44494c);--cell:light-dark(#f3f5f8,#2e3234);--seal:light-dark(#d42a1f,#ff5a4c);--hold:light-dark(#b07a12,#e6b44a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--desk);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{padding-block:clamp(20px,4vw,56px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:760px;margin:0 auto;background:var(--paper);padding:clamp(22px,5vw,56px);box-shadow:0 1px 0 var(--line),0 12px 28px -18px rgba(0,0,0,.35);position:relative}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start;border-bottom:3px double var(--rule);padding-bottom:18px}
+h1{font:800 clamp(28px,5vw,40px)/1.15 "Nanum Myeongjo",serif;letter-spacing:-.02em;margin:0 0 8px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:14px;color:var(--soft);margin:0}
+.meta dt{color:var(--ink);font-weight:500}
+.meta dd{margin:0}
+.appr{border-collapse:collapse;text-align:center;font-size:13px}
+.appr th{background:var(--cell);font-weight:500;padding:4px 10px;border:1px solid var(--line);white-space:nowrap}
+.appr td{border:1px solid var(--line);width:84px;height:84px;padding:0;position:relative;vertical-align:middle}
+.appr .who{position:absolute;left:0;right:0;bottom:4px;font-size:12px;color:var(--soft)}
+.seal{width:58px;height:58px;border-radius:50%;border:3px solid currentColor;color:var(--seal);display:grid;place-items:center;margin:0 auto 12px;font:800 15px/1.05 "Nanum Myeongjo",serif;transform:rotate(-12deg);opacity:.9}
+.seal.hold{color:var(--hold)}
+.seal.rej{color:var(--soft)}
+.pending{color:var(--soft);font-size:12px;margin-bottom:14px}
+.press{animation:press .35s ease-out}
+@keyframes press{0%{transform:scale(1.8) rotate(-12deg);opacity:0}70%{transform:scale(.94) rotate(-12deg);opacity:1}100%{transform:scale(1) rotate(-12deg)}}
+@media(prefers-reduced-motion:reduce){.press{animation:none}}
+.to{margin:22px 0 4px;font-weight:700;font-size:17px}
+.lead{margin:0 0 20px}
+h2{font-size:15px;font-weight:700;color:var(--rule);margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sched{display:grid;gap:0}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.d{font-weight:700;font-size:22px;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.d small{display:block;white-space:normal;line-height:1.35;font-size:13px;font-weight:500;color:var(--soft);margin-top:4px}
+.row p{margin:0}
+.row .t{font-weight:700;margin-bottom:2px}
+.note{font-size:13px;color:var(--soft);margin-top:6px}
+ul.misc{margin:0;padding-left:1.1em}
+ul.misc li{margin:4px 0}
+.reply{margin-top:30px;border:1px solid var(--rule);padding:clamp(16px,3vw,24px);background:color-mix(in srgb,var(--rule) 5%,var(--paper))}
+.reply h2{margin-top:0;border:0;padding:0}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.days label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);padding:10px 12px;cursor:pointer;font-weight:500;min-height:44px}
+.days input{width:18px;height:18px;accent-color:var(--rule);margin:0}
+.dec{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.dec button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.dec button[aria-pressed=true]{border-color:currentColor;outline:2px solid currentColor;outline-offset:-3px}
+.dec .ok[aria-pressed=true]{color:var(--seal)}
+.dec .hd[aria-pressed=true]{color:var(--hold)}
+.dec .me[aria-pressed=true]{color:var(--rule)}
+textarea{width:100%;font:16px/1.6 inherit;font-family:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:10px 12px;min-height:84px;resize:vertical}
+.go{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.submit{font:inherit;font-weight:700;min-height:46px;padding:0 26px;border:0;background:var(--rule);color:var(--paper);cursor:pointer}
+.submit:disabled{opacity:.45;cursor:default}
+.status{font-size:14px;color:var(--soft)}
+.result{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:15px}
+.result b{color:var(--seal)}
+.out{width:100%;font:15px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--paper);border:1px dashed var(--line);padding:10px 12px;min-height:150px;resize:none;margin-top:12px}
+.dm{display:inline-flex;align-items:center;text-decoration:none}
+.submit.dis{opacity:.45;pointer-events:none}
+.foot{margin-top:28px;text-align:right;font-size:14px;color:var(--soft)}
+.foot strong{color:var(--ink);font-family:"Nanum Myeongjo",serif;font-size:17px}
+label.lab{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+@media(max-width:600px){.top{grid-template-columns:1fr}.appr{justify-self:end}.row{grid-template-columns:72px minmax(0,1fr);gap:12px}.d{font-size:19px}.days{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<article class="sheet">
+  <header class="top">
+    <div>
+      <h1>금주 데이트 신청 및<br>일정 공유의 건</h1>
+      <dl class="meta">
+        <dt>문서번호</dt><dd>데이트-2026-1204</dd>
+        <dt>기안일</dt><dd>2026. 12. 2.</dd>
+        <dt>기안자</dt><dd>김건희</dd>
+        <dt>수신</dt><dd>박미연 팀장님</dd>
+      </dl>
+    </div>
+    <table class="appr" aria-label="결재란">
+      <tr><th>기안</th><th>결재</th></tr>
+      <tr>
+        <td><div class="seal">김건희</div><span class="who">사원</span></td>
+        <td id="bossCell"><div class="pending">결재 대기</div><span class="who">팀장</span></td>
+      </tr>
+    </table>
+  </header>
+
+  <p class="to">박미연 팀장님</p>
+  <p class="lead">금주 데이트 신청 및 일정 공유 드립니다.</p>
+
+  <h2>1. 세부 일정</h2>
+  <div class="sched">
+    <div class="row">
+      <div class="d">12/4<small>금 · 퇴근 후</small></div>
+      <div>
+        <p class="t">간단한 식사 혹은 산책</p>
+        <p>제가 칼퇴하여 강변 쪽으로 가겠습니다. 날씨가 춥지 않다면 한강에 가도 괜찮을 것 같네요.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="d">12/5<small>토 · 독서 모임 후</small></div>
+      <div>
+        <p class="t">낭빼시 추진 (둘이)</p>
+        <p>장소는 독서 모임 장소가 정해지는 대로 근처로 정해 공유드리겠습니다.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="d">12/6<small>일 · 저녁 7시</small></div>
+      <div>
+        <p class="t">찜닭 먹으며 이번 주 마무리</p>
+        <p>찜닭이 별로라면 다른 음식도 괜찮습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>2. 참고 사항</h2>
+  <ul class="misc">
+    <li>상세 일정과 장소는 날짜가 정해지는 대로 구체화하여 익일 저녁까지 전달드리겠습니다!</li>
+    <li>일정은 3일로 계획되어 있지만 편하신 날짜만 선택하시면 됩니다. 참고로 저는 3일 전부 가능합니다.</li>
+    <li>혹시 시간 내기 어렵거나 개인 시간을 보장받고 싶으시다면 편하게 말씀해 주세요. 바로 반영하겠습니다.</li>
+  </ul>
+
+  <section class="reply" aria-labelledby="rh">
+    <h2 id="rh">결재 의견 (팀장님 작성란)</h2>
+    <label class="lab">가능한 날짜 (복수 선택 가능)</label>
+    <div class="days">
+      <label><input type="checkbox" id="d4" value="12/4 금"> 12/4 금</label>
+      <label><input type="checkbox" id="d5" value="12/5 토"> 12/5 토</label>
+      <label><input type="checkbox" id="d6" value="12/6 일"> 12/6 일</label>
+    </div>
+    <label class="lab">결재</label>
+    <div class="dec" role="group" aria-label="결재 결정">
+      <button type="button" class="ok" data-v="승인" aria-pressed="false">승인</button>
+      <button type="button" class="hd" data-v="보류" aria-pressed="false">보류 (다시 조율)</button>
+      <button type="button" class="me" data-v="개인시간" aria-pressed="false">개인 시간 보장 요청</button>
+    </div>
+    <label class="lab" for="memo">의견</label>
+    <textarea id="memo" maxlength="500" placeholder="예) 토요일은 늦게 끝나서 일요일 찜닭 좋아요"></textarea>
+    <textarea class="out" id="out" readonly aria-label="보낼 결재 결과"></textarea>
+    <div class="go">
+      <a class="submit dm dis" id="send" href="https://ig.me/m/cotton.224">결재 결과 DM으로 보내기</a>
+      <span class="status" id="status" aria-live="polite">결재를 고르면 보낼 문구가 만들어져요.</span>
+    </div>
+  </section>
+
+  <p class="foot">위와 같이 보고드리오니 검토 후 결재 부탁드립니다.<br><strong>기안자 김건희</strong></p>
+</article>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const boxes=[...document.querySelectorAll('.days input')];
+const decBtns=[...document.querySelectorAll('.dec button')];
+const send=$('#send'),status=$('#status'),memo=$('#memo'),out=$('#out'),cell=$('#bossCell');
+let decision='';
+const seals={'승인':['박미연',''],'보류':['보류','hold'],'개인시간':['개인<br>시간','rej']};
+function paintSeal(animate){
+  cell.innerHTML='';
+  const s=seals[decision];
+  if(!s){cell.innerHTML='<div class="pending">결재 대기</div>';}
+  else{const el=document.createElement('div');el.className='seal '+s[1]+(animate?' press':'');el.innerHTML=s[0];cell.appendChild(el);}
+  const w=document.createElement('span');w.className='who';w.textContent='팀장';cell.appendChild(w);
+}
+function compose(){
+  if(!decision){out.value='';send.classList.add('dis');return;}
+  const days=boxes.filter(x=>x.checked).map(x=>x.value);
+  const label=decision==='개인시간'?'개인 시간 보장 요청':decision;
+  let t='[결재 결과] 금주 데이트 신청 및 일정 공유의 건\n결재: '+label;
+  if(decision!=='개인시간')t+='\n가능 날짜: '+(days.length?days.join(', '):'미정');
+  const m=memo.value.trim();if(m)t+='\n의견: '+m;
+  t+='\n- 결재자 박미연';
+  out.value=t;send.classList.remove('dis');
+  status.textContent='버튼을 누르면 문구가 복사되고 DM 창이 열려요. 붙여넣기만 하면 끝!';
+}
+decBtns.forEach(b=>b.addEventListener('click',()=>{
+  decision=b.dataset.v;
+  decBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  paintSeal(true);compose();
+}));
+boxes.forEach(x=>x.addEventListener('change',compose));
+memo.addEventListener('input',compose);
+function fallbackCopy(){try{out.focus();out.select();out.setSelectionRange(0,99999);return document.execCommand('copy');}catch(e){return false;}}
+send.addEventListener('click',()=>{
+  if(!decision)return;
+  let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(out.value);ok=true;}}catch(e){}
+  if(!ok)ok=fallbackCopy();
+  status.textContent=ok?'복사됐어요. DM 창에 붙여넣어 보내주세요.':'복사가 안 되면 위 문구를 길게 눌러 복사해 주세요.';
+});
+}
+</script>
+</body>
+</html>
